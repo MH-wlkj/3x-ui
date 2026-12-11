@@ -49,6 +49,8 @@ export interface AllSetting {
   smtpPort: number;
   smtpTo: string;
   smtpUsername: string;
+  speedLimitEnabled: boolean;
+  speedLimitInterface: string;
   subAnnounce: string;
   subCertFile: string;
   subClashAutoDetect: boolean;
@@ -160,6 +162,8 @@ export interface AllSettingView {
   smtpPort: number;
   smtpTo: string;
   smtpUsername: string;
+  speedLimitEnabled: boolean;
+  speedLimitInterface: string;
   subAnnounce: string;
   subCertFile: string;
   subClashAutoDetect: boolean;
@@ -243,6 +247,7 @@ export interface Client {
   auth?: string;
   comment: string;
   created_at?: number;
+  downSpeed: number;
   email: string;
   enable: boolean;
   expiryTime: number;
@@ -262,6 +267,7 @@ export interface Client {
   subId: string;
   tgId: number;
   totalGB: number;
+  upSpeed: number;
   updated_at?: number;
 }
 
@@ -278,6 +284,7 @@ export interface ClientRecord {
   auth: string;
   comment: string;
   createdAt: number;
+  downSpeed: number;
   email: string;
   enable: boolean;
   expiryTime: number;
@@ -297,6 +304,7 @@ export interface ClientRecord {
   subId: string;
   tgId: number;
   totalGB: number;
+  upSpeed: number;
   updatedAt: number;
   uuid: string;
 }

@@ -953,7 +953,10 @@
         "delOrphans": "Видалено клієнтів без вхідного: {count}",
         "imported": "Імпортовано клієнтів: {count}",
         "importedMixed": "Імпортовано: {ok}, пропущено: {failed}"
-      }
+      },
+      "upSpeed": "Ліміт віддачі (Mbps)",
+      "downSpeed": "Ліміт завантаження (Mbps)",
+      "speedLimitDesc": "0 — без обмежень. Панель обмежує трафік на рівні ядра за портом inbound: кілька клієнтів на одному порту отримують найсуворіший ліміт. Потрібні root та iproute2 (tc)."
     },
     "groups": {
       "title": "Групи",
@@ -1444,7 +1447,11 @@
         "pathLeadingSlash": "Шлях має починатися з /"
       },
       "secretClear": "Очистити",
-      "secretClearUndo": "Скасувати очищення"
+      "secretClearUndo": "Скасувати очищення",
+      "speedLimitEnabled": "Увімкнути обмеження швидкості клієнтів",
+      "speedLimitEnabledDesc": "Обмежує смугу на рівні ядра за портом inbound. Потрібні root та iproute2 (tc); лише Linux.",
+      "speedLimitInterface": "Інтерфейс shaping",
+      "speedLimitInterfaceDesc": "Мережевий інтерфейс, що несе трафік inbound, наприклад eth0 або ens3. Правила застосовуються лише до нього."
     },
     "xray": {
       "title": "Xray конфігурації",

@@ -120,6 +120,8 @@ const EMPTY: Values = {
   delayedDays: 0,
   reset: 0,
   limitIp: 0,
+  upSpeed: 0,
+  downSpeed: 0,
   tgId: 0,
   group: '',
   comment: '',
@@ -224,6 +226,8 @@ export default function ClientFormModal({
         totalGB: bytesToGB(client.totalGB || 0),
         reset: Number(client.reset) || 0,
         limitIp: client.limitIp || 0,
+        upSpeed: Number(client.upSpeed) || 0,
+        downSpeed: Number(client.downSpeed) || 0,
         tgId: Number(client.tgId) || 0,
         group: client.group || '',
         comment: client.comment || '',
@@ -477,6 +481,8 @@ export default function ClientFormModal({
       delayedDays: values.delayedDays,
       reset: values.reset,
       limitIp: values.limitIp,
+      upSpeed: values.upSpeed,
+      downSpeed: values.downSpeed,
       tgId: values.tgId,
       group: values.group,
       comment: values.comment,
@@ -503,6 +509,8 @@ export default function ClientFormModal({
       expiryTime,
       reset: Number(values.reset) || 0,
       limitIp: Number(values.limitIp) || 0,
+      upSpeed: Number(values.upSpeed) || 0,
+      downSpeed: Number(values.downSpeed) || 0,
       tgId: Number(values.tgId) || 0,
       group: values.group,
       comment: values.comment,
@@ -661,6 +669,29 @@ export default function ClientFormModal({
                               </span>
                             </Tooltip>
                           </Form.Item>
+                        </Col>
+                      </Row>
+
+                      <Row gutter={16}>
+                        <Col xs={24} md={6}>
+                          <FormField
+                            name="upSpeed"
+                            label={t('pages.clients.upSpeed')}
+                            tooltip={t('pages.clients.speedLimitDesc')}
+                            transform={{ output: (v) => Number(v) || 0 }}
+                          >
+                            <InputNumber min={0} step={1} style={{ width: '100%' }} addonAfter="Mbps" />
+                          </FormField>
+                        </Col>
+                        <Col xs={24} md={6}>
+                          <FormField
+                            name="downSpeed"
+                            label={t('pages.clients.downSpeed')}
+                            tooltip={t('pages.clients.speedLimitDesc')}
+                            transform={{ output: (v) => Number(v) || 0 }}
+                          >
+                            <InputNumber min={0} step={1} style={{ width: '100%' }} addonAfter="Mbps" />
+                          </FormField>
                         </Col>
                       </Row>
 

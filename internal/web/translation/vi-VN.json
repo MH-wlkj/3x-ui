@@ -953,7 +953,10 @@
         "delOrphans": "Đã xóa {count} khách hàng không gắn inbound",
         "imported": "Đã nhập {count} khách hàng",
         "importedMixed": "Đã nhập {ok}, bỏ qua {failed}"
-      }
+      },
+      "upSpeed": "Giới hạn tải lên (Mbps)",
+      "downSpeed": "Giới hạn tải xuống (Mbps)",
+      "speedLimitDesc": "0 là không giới hạn. Bảng điều khiển định hình lưu lượng ở tầng kernel theo cổng inbound: nhiều client dùng chung một cổng sẽ nhận mức giới hạn chặt nhất. Cần quyền root và iproute2 (tc)."
     },
     "groups": {
       "title": "Nhóm",
@@ -1444,7 +1447,11 @@
         "pathLeadingSlash": "Đường dẫn phải bắt đầu bằng /"
       },
       "secretClear": "Xóa",
-      "secretClearUndo": "Hoàn tác xóa"
+      "secretClearUndo": "Hoàn tác xóa",
+      "speedLimitEnabled": "Bật giới hạn tốc độ client",
+      "speedLimitEnabledDesc": "Định hình băng thông theo cổng inbound ở tầng kernel. Cần quyền root và iproute2 (tc); chỉ trên Linux.",
+      "speedLimitInterface": "Giao diện định hình",
+      "speedLimitInterfaceDesc": "Card mạng truyền lưu lượng inbound, ví dụ eth0 hoặc ens3. Quy tắc chỉ áp dụng cho giao diện này."
     },
     "xray": {
       "title": "Cài đặt Xray",

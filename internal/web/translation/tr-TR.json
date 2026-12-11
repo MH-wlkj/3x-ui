@@ -953,7 +953,10 @@
         "delOrphans": "{count} bağsız kullanıcı silindi",
         "imported": "{count} kullanıcı içe aktarıldı",
         "importedMixed": "{ok} içe aktarıldı, {failed} atlandı"
-      }
+      },
+      "upSpeed": "Yükleme limiti (Mbps)",
+      "downSpeed": "İndirme limiti (Mbps)",
+      "speedLimitDesc": "0 sınırsız demektir. Panel trafiği çekirdek düzeyinde giriş portuna göre şekillendirir: aynı portu paylaşan istemciler en sıkı limiti alır. root ve iproute2 (tc) gerekir."
     },
     "groups": {
       "title": "Gruplar",
@@ -1444,7 +1447,11 @@
         "pathLeadingSlash": "Yol / ile başlamalıdır"
       },
       "secretClear": "Temizle",
-      "secretClearUndo": "Temizlemeyi geri al"
+      "secretClearUndo": "Temizlemeyi geri al",
+      "speedLimitEnabled": "İstemci hız limitlerini etkinleştir",
+      "speedLimitEnabledDesc": "Giriş portu başına bant genişliğini çekirdekte şekillendirir. root ve iproute2 (tc) gerekir; yalnızca Linux.",
+      "speedLimitInterface": "Şekillendirme arayüzü",
+      "speedLimitInterfaceDesc": "Giriş trafiğini taşıyan ağ arayüzü, örneğin eth0 veya ens3. Kurallar yalnızca bu arayüze uygulanır."
     },
     "xray": {
       "title": "Xray Yapılandırmaları",

@@ -216,6 +216,16 @@ export default function GeneralTab({ allSetting, updateSetting }: GeneralTabProp
                 onChange={(v) => updateSetting({ restartXrayOnClientDisable: v })} />
             </SettingListItem>
 
+            <SettingListItem paddings="small" title={t('pages.settings.speedLimitEnabled')} description={t('pages.settings.speedLimitEnabledDesc')}>
+              <Switch checked={allSetting.speedLimitEnabled}
+                onChange={(v) => updateSetting({ speedLimitEnabled: v })} />
+            </SettingListItem>
+
+            <SettingListItem paddings="small" title={t('pages.settings.speedLimitInterface')} description={t('pages.settings.speedLimitInterfaceDesc')}>
+              <Input value={allSetting.speedLimitInterface} placeholder="eth0"
+                onChange={(e) => updateSetting({ speedLimitInterface: e.target.value })} />
+            </SettingListItem>
+
             <SettingListItem paddings="small" title={t('pages.settings.language')}>
               <Select
                 value={lang}

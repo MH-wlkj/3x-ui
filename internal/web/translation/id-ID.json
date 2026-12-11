@@ -953,7 +953,10 @@
         "delOrphans": "{count} klien tanpa inbound dihapus",
         "imported": "{count} klien diimpor",
         "importedMixed": "{ok} diimpor, {failed} dilewati"
-      }
+      },
+      "upSpeed": "Batas unggah (Mbps)",
+      "downSpeed": "Batas unduh (Mbps)",
+      "speedLimitDesc": "0 berarti tanpa batas. Panel membentuk lalu lintas di kernel per port inbound: beberapa klien pada satu port mewarisi batas paling ketat. Butuh root dan iproute2 (tc)."
     },
     "groups": {
       "title": "Grup",
@@ -1444,7 +1447,11 @@
         "pathLeadingSlash": "Path harus diawali dengan /"
       },
       "secretClear": "Hapus",
-      "secretClearUndo": "Batalkan hapus"
+      "secretClearUndo": "Batalkan hapus",
+      "speedLimitEnabled": "Aktifkan batas kecepatan klien",
+      "speedLimitEnabledDesc": "Membentuk bandwidth per port inbound di kernel. Butuh root dan iproute2 (tc); hanya Linux.",
+      "speedLimitInterface": "Antarmuka shaping",
+      "speedLimitInterfaceDesc": "Kartu jaringan yang membawa lalu lintas inbound, misalnya eth0 atau ens3. Aturan hanya berlaku pada antarmuka ini."
     },
     "xray": {
       "title": "Konfigurasi Xray",

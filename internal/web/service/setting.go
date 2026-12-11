@@ -149,6 +149,9 @@ var defaultValueMap = map[string]string{
 	"ldapDefaultExpiryDays":  "0",
 	"ldapDefaultLimitIP":     "0",
 
+	"speedLimitEnabled":   "false",
+	"speedLimitInterface": "eth0",
+
 	// Event bus — per-subscriber event filtering (empty = all disabled)
 	"tgEnabledEvents":   "login.attempt,cpu.high",
 	"smtpEnabledEvents": "login.attempt,cpu.high",

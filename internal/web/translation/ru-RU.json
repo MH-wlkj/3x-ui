@@ -953,7 +953,10 @@
         "delOrphans": "Удалено клиентов без входящего: {count}",
         "imported": "Импортировано клиентов: {count}",
         "importedMixed": "Импортировано: {ok}, пропущено: {failed}"
-      }
+      },
+      "upSpeed": "Лимит отдачи (Mbps)",
+      "downSpeed": "Лимит загрузки (Mbps)",
+      "speedLimitDesc": "0 — без ограничений. Панель ограничивает трафик на уровне ядра по порту inbound: несколько клиентов на одном порту получают самый строгий лимит. Требуются root и iproute2 (tc)."
     },
     "groups": {
       "title": "Группы",
@@ -1444,7 +1447,11 @@
         "pathLeadingSlash": "Путь должен начинаться с /"
       },
       "secretClear": "Очистить",
-      "secretClearUndo": "Отменить очистку"
+      "secretClearUndo": "Отменить очистку",
+      "speedLimitEnabled": "Включить ограничение скорости клиентов",
+      "speedLimitEnabledDesc": "Ограничивает полосу на уровне ядра по порту inbound. Требуются root и iproute2 (tc); только Linux.",
+      "speedLimitInterface": "Интерфейс shaping",
+      "speedLimitInterfaceDesc": "Сетевой интерфейс, несущий трафик inbound, например eth0 или ens3. Правила применяются только к нему."
     },
     "xray": {
       "importRules": "Импорт правил",

@@ -170,6 +170,12 @@
           "smtpUsername": {
             "type": "string"
           },
+          "speedLimitEnabled": {
+            "type": "boolean"
+          },
+          "speedLimitInterface": {
+            "type": "string"
+          },
           "subAnnounce": {
             "type": "string"
           },
@@ -404,6 +410,8 @@
           "smtpPort",
           "smtpTo",
           "smtpUsername",
+          "speedLimitEnabled",
+          "speedLimitInterface",
           "subAnnounce",
           "subCertFile",
           "subClashAutoDetect",
@@ -629,6 +637,12 @@
             "type": "string"
           },
           "smtpUsername": {
+            "type": "string"
+          },
+          "speedLimitEnabled": {
+            "type": "boolean"
+          },
+          "speedLimitInterface": {
             "type": "string"
           },
           "subAnnounce": {
@@ -872,6 +886,8 @@
           "smtpPort",
           "smtpTo",
           "smtpUsername",
+          "speedLimitEnabled",
+          "speedLimitInterface",
           "subAnnounce",
           "subCertFile",
           "subClashAutoDetect",
@@ -1021,6 +1037,9 @@
             "format": "int64",
             "type": "integer"
           },
+          "downSpeed": {
+            "type": "integer"
+          },
           "email": {
             "description": "Client email identifier",
             "type": "string"
@@ -1101,6 +1120,9 @@
             "format": "int64",
             "type": "integer"
           },
+          "upSpeed": {
+            "type": "integer"
+          },
           "updated_at": {
             "description": "Last update timestamp",
             "format": "int64",
@@ -1109,6 +1131,7 @@
         },
         "required": [
           "comment",
+          "downSpeed",
           "email",
           "enable",
           "expiryTime",
@@ -1117,7 +1140,8 @@
           "security",
           "subId",
           "tgId",
-          "totalGB"
+          "totalGB",
+          "upSpeed"
         ],
         "type": "object"
       },
@@ -1161,6 +1185,9 @@
           },
           "createdAt": {
             "format": "int64",
+            "type": "integer"
+          },
+          "downSpeed": {
             "type": "integer"
           },
           "email": {
@@ -1221,6 +1248,9 @@
             "format": "int64",
             "type": "integer"
           },
+          "upSpeed": {
+            "type": "integer"
+          },
           "updatedAt": {
             "format": "int64",
             "type": "integer"
@@ -1235,6 +1265,7 @@
           "auth",
           "comment",
           "createdAt",
+          "downSpeed",
           "email",
           "enable",
           "expiryTime",
@@ -1254,6 +1285,7 @@
           "subId",
           "tgId",
           "totalGB",
+          "upSpeed",
           "updatedAt",
           "uuid"
         ],

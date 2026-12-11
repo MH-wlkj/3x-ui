@@ -830,6 +830,8 @@ type Client struct {
 	LimitIP      int            `json:"limitIp"`                      // IP limit for this client
 	TotalGB      int64          `json:"totalGB" form:"totalGB"`       // Total traffic limit in GB
 	ExpiryTime   int64          `json:"expiryTime" form:"expiryTime"` // Expiration timestamp
+	UpSpeed      int            `json:"upSpeed" form:"upSpeed"`
+	DownSpeed    int            `json:"downSpeed" form:"downSpeed"`
 	Enable       bool           `json:"enable" form:"enable"`         // Whether the client is enabled
 	TgID         int64          `json:"tgId" form:"tgId"`             // Telegram user ID for notifications
 	SubID        string         `json:"subId" form:"subId"`           // Subscription identifier
@@ -860,6 +862,8 @@ type ClientRecord struct {
 	LimitIP      int    `json:"limitIp" gorm:"column:limit_ip"`
 	TotalGB      int64  `json:"totalGB" gorm:"column:total_gb"`
 	ExpiryTime   int64  `json:"expiryTime" gorm:"column:expiry_time"`
+	UpSpeed      int    `json:"upSpeed" gorm:"column:up_speed;default:0"`
+	DownSpeed    int    `json:"downSpeed" gorm:"column:down_speed;default:0"`
 	Enable       bool   `json:"enable" gorm:"default:true"`
 	TgID         int64  `json:"tgId" gorm:"column:tg_id"`
 	Group        string `json:"group" gorm:"column:group_name;default:'';index:idx_client_record_group"`
@@ -1024,6 +1028,8 @@ func (c *Client) ToRecord() *ClientRecord {
 		LimitIP:    c.LimitIP,
 		TotalGB:    c.TotalGB,
 		ExpiryTime: c.ExpiryTime,
+		UpSpeed:    c.UpSpeed,
+		DownSpeed:  c.DownSpeed,
 		Enable:     c.Enable,
 		TgID:       c.TgID,
 		Group:      c.Group,
@@ -1077,6 +1083,8 @@ func (r *ClientRecord) ToClient() *Client {
 		LimitIP:    r.LimitIP,
 		TotalGB:    r.TotalGB,
 		ExpiryTime: r.ExpiryTime,
+		UpSpeed:    r.UpSpeed,
+		DownSpeed:  r.DownSpeed,
 		Enable:     r.Enable,
 		TgID:       r.TgID,
 		Group:      r.Group,

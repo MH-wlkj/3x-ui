@@ -953,7 +953,10 @@
         "delOrphans": "未アタッチの {count} 件のクライアントを削除しました",
         "imported": "{count} 件のクライアントをインポートしました",
         "importedMixed": "{ok} 件インポート、{failed} 件スキップ"
-      }
+      },
+      "upSpeed": "上り速度制限 (Mbps)",
+      "downSpeed": "下り速度制限 (Mbps)",
+      "speedLimitDesc": "0 は無制限です。パネルは受信ポート単位でカーネル側の shaping を行います。同じポートを共有する複数クライアントは最も厳しい制限が適用されます。root 権限と iproute2 (tc) が必要です。"
     },
     "groups": {
       "title": "グループ",
@@ -1444,7 +1447,11 @@
         "pathLeadingSlash": "パスは / で始まる必要があります"
       },
       "secretClear": "クリア",
-      "secretClearUndo": "クリアを取り消す"
+      "secretClearUndo": "クリアを取り消す",
+      "speedLimitEnabled": "クライアント速度制限を有効化",
+      "speedLimitEnabledDesc": "受信ポート単位でカーネル側の帯域制御を行います。root 権限と iproute2 (tc) が必要で、Linux のみ対応します。",
+      "speedLimitInterface": "整形インターフェース",
+      "speedLimitInterfaceDesc": "受信トラフィックを運ぶ NIC（例: eth0、ens3）。ルールはこのインターフェースにのみ適用されます。"
     },
     "xray": {
       "title": "Xray 設定",

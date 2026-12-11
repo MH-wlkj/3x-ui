@@ -126,6 +126,9 @@ type AllSetting struct {
 	LdapDefaultLimitIP     int    `json:"ldapDefaultLimitIP" form:"ldapDefaultLimitIP" validate:"gte=0"`
 
 	WarpUpdateInterval int `json:"warpUpdateInterval" form:"warpUpdateInterval" validate:"gte=0"`
+
+	SpeedLimitEnabled   bool   `json:"speedLimitEnabled" form:"speedLimitEnabled"`
+	SpeedLimitInterface string `json:"speedLimitInterface" form:"speedLimitInterface"`
 }
 
 type AllSettingView struct {

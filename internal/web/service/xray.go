@@ -1001,6 +1001,7 @@ func (s *XrayService) RestartXray(isForce bool) error {
 		}
 		if !isForce && !configUnchanged && s.tryHotApply(xrayConfig) {
 			logger.Info("Xray config changes applied through the core API, no restart needed")
+			s.ApplySpeedLimits(xrayConfig)
 			return nil
 		}
 		_ = p.Stop()
@@ -1013,6 +1014,7 @@ func (s *XrayService) RestartXray(isForce bool) error {
 	if err != nil {
 		return err
 	}
+	s.ApplySpeedLimits(xrayConfig)
 
 	return nil
 }

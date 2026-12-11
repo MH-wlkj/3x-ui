@@ -953,7 +953,10 @@
         "delOrphans": "{count} clientes sem inbound excluídos",
         "imported": "{count} clientes importados",
         "importedMixed": "{ok} importados, {failed} ignorados"
-      }
+      },
+      "upSpeed": "Limite de upload (Mbps)",
+      "downSpeed": "Limite de download (Mbps)",
+      "speedLimitDesc": "0 significa sem limite. O painel molda o tráfego no kernel por porta de entrada: vários clientes na mesma porta herdam o limite mais restrito. Requer root e iproute2 (tc)."
     },
     "groups": {
       "title": "Grupos",
@@ -1444,7 +1447,11 @@
         "pathLeadingSlash": "O caminho deve começar com /"
       },
       "secretClear": "Limpar",
-      "secretClearUndo": "Desfazer limpeza"
+      "secretClearUndo": "Desfazer limpeza",
+      "speedLimitEnabled": "Ativar limites de velocidade",
+      "speedLimitEnabledDesc": "Modela a largura de banda por porta de entrada no kernel. Requer root e iproute2 (tc); apenas Linux.",
+      "speedLimitInterface": "Interface de shaping",
+      "speedLimitInterfaceDesc": "Interface de rede que carrega o tráfego de entrada, por exemplo eth0 ou ens3. As regras se aplicam apenas a esta interface."
     },
     "xray": {
       "title": "Configurações Xray",

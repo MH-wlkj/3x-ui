@@ -953,7 +953,10 @@
         "delOrphans": "{count} unattached clients deleted",
         "imported": "{count} clients imported",
         "importedMixed": "{ok} imported, {failed} skipped"
-      }
+      },
+      "upSpeed": "Upload limit (Mbps)",
+      "downSpeed": "Download limit (Mbps)",
+      "speedLimitDesc": "0 means unlimited. The panel shapes traffic in the kernel per inbound port: several clients sharing one port inherit the strictest limit. Requires root and iproute2 (tc)."
     },
     "groups": {
       "title": "Groups",
@@ -1561,7 +1564,11 @@
         "pathLeadingSlash": "Path must start with /"
       },
       "secretClear": "Clear",
-      "secretClearUndo": "Undo clear"
+      "secretClearUndo": "Undo clear",
+      "speedLimitEnabled": "Enable client speed limits",
+      "speedLimitEnabledDesc": "Shapes per-inbound-port bandwidth in the kernel. Needs root and iproute2 (tc); Linux only.",
+      "speedLimitInterface": "Shaping interface",
+      "speedLimitInterfaceDesc": "NIC that carries the Xray inbound traffic, for example eth0 or ens3. Rules apply to this interface only."
     },
     "xray": {
       "title": "Xray Configs",

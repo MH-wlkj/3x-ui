@@ -953,7 +953,10 @@
         "delOrphans": "تم حذف {count} عميل غير مرتبط",
         "imported": "تم استيراد {count} عميل",
         "importedMixed": "{ok} تم استيرادهم، {failed} تم تخطيهم"
-      }
+      },
+      "upSpeed": "حد الرفع (Mbps)",
+      "downSpeed": "حد التنزيل (Mbps)",
+      "speedLimitDesc": "0 يعني بلا حد. يقوم اللوحة بتشكيل الحركة في النواة حسب منفذ الدخول؛ عند مشاركة عدة عملاء لمنفذ واحد يُطبَّق الحد الأكثر صرامة. يتطلب root و iproute2 (tc)."
     },
     "groups": {
       "title": "المجموعات",
@@ -1444,7 +1447,11 @@
         "pathLeadingSlash": "يجب أن يبدأ المسار بالرمز /"
       },
       "secretClear": "مسح",
-      "secretClearUndo": "تراجع عن المسح"
+      "secretClearUndo": "تراجع عن المسح",
+      "speedLimitEnabled": "تفعيل حد سرعة العملاء",
+      "speedLimitEnabledDesc": "يشكّل عرض النطاق لكل منفذ دخول في النواة. يتطلب root و iproute2 (tc)؛ لينكس فقط.",
+      "speedLimitInterface": "واجهة الشبكة",
+      "speedLimitInterfaceDesc": "بطاقة الشبكة التي تحمل حركة الدخول، مثل eth0 أو ens3. تُطبَّق القواعد على هذه الواجهة فقط."
     },
     "xray": {
       "title": "إعدادات Xray",

@@ -58,6 +58,8 @@ interface ClientPayload {
     auth: string;
     email: string;
     limitIp: number;
+    upSpeed: number;
+    downSpeed: number;
     totalGB: number;
     expiryTime: number;
     enable: boolean;
@@ -95,6 +97,8 @@ interface GeneratorFormValues {
   emailPrefix: string;
   emailSuffix: string;
   totalGB: number;
+  upSpeed: number;
+  downSpeed: number;
   expiryDays: number;
   inboundId: number;
   namingMode: 'ip' | 'seq';
@@ -109,6 +113,8 @@ const DEFAULT_VALUES: GeneratorFormValues = {
   emailPrefix: 'MZ1-',
   emailSuffix: '',
   totalGB: 0,
+  upSpeed: 0,
+  downSpeed: 0,
   expiryDays: 0,
   inboundId: 0,
   namingMode: 'ip',
@@ -269,6 +275,8 @@ export default function ClientGeneratorPage() {
           auth: RandomUtil.randomLowerAndNum(16),
           email: emailName,
           limitIp: 0,
+          upSpeed: Number(formValues.upSpeed) || 0,
+          downSpeed: Number(formValues.downSpeed) || 0,
           totalGB: Math.round(formValues.totalGB * SizeFormatter.ONE_GB),
           expiryTime: formValues.expiryDays > 0 ? Date.now() + formValues.expiryDays * 86400000 : 0,
           enable: true,
@@ -609,6 +617,34 @@ export default function ClientGeneratorPage() {
                         min={0}
                         defaultValue={DEFAULT_VALUES.expiryDays}
                         onChange={(v) => setFormValues((prev) => ({ ...prev, expiryDays: v || 0 }))}
+                      />
+                    </Form.Item>
+                  </Col>
+                  <Col xs={24} sm={12} md={6}>
+                    <Form.Item
+                      label="上行限速 (Mbps, 0=不限)"
+                      tooltip="按客户端所在入站端口在内核整形；同一端口多个客户端取最严格值"
+                      style={{ marginBottom: 0 }}
+                    >
+                      <InputNumber
+                        style={{ width: '100%' }}
+                        min={0}
+                        defaultValue={DEFAULT_VALUES.upSpeed}
+                        onChange={(v) => setFormValues((prev) => ({ ...prev, upSpeed: v || 0 }))}
+                      />
+                    </Form.Item>
+                  </Col>
+                  <Col xs={24} sm={12} md={6}>
+                    <Form.Item
+                      label="下行限速 (Mbps, 0=不限)"
+                      tooltip="按客户端所在入站端口在内核整形；同一端口多个客户端取最严格值"
+                      style={{ marginBottom: 0 }}
+                    >
+                      <InputNumber
+                        style={{ width: '100%' }}
+                        min={0}
+                        defaultValue={DEFAULT_VALUES.downSpeed}
+                        onChange={(v) => setFormValues((prev) => ({ ...prev, downSpeed: v || 0 }))}
                       />
                     </Form.Item>
                   </Col>

@@ -953,7 +953,10 @@
         "delOrphans": "已刪除 {count} 個未關聯的客戶端",
         "imported": "已匯入 {count} 個客戶端",
         "importedMixed": "已匯入 {ok} 個，跳過 {failed} 個"
-      }
+      },
+      "upSpeed": "上行限速 (Mbps)",
+      "downSpeed": "下行限速 (Mbps)",
+      "speedLimitDesc": "0 表示不限速。面板依入站埠在核心整形：同一埠上的多個用戶端取最嚴格的限速值；需要 root 權限與 iproute2 (tc)。"
     },
     "groups": {
       "title": "群組",
@@ -1444,7 +1447,11 @@
         "pathLeadingSlash": "路徑必須以 / 開頭"
       },
       "secretClear": "清除",
-      "secretClearUndo": "復原清除"
+      "secretClearUndo": "復原清除",
+      "speedLimitEnabled": "啟用用戶端限速",
+      "speedLimitEnabledDesc": "使用核心整形依入站埠限制上下行頻寬。需要 root 權限與 iproute2 (tc)，僅 Linux 生效。",
+      "speedLimitInterface": "限速網卡",
+      "speedLimitInterfaceDesc": "承載 Xray 入站流量的網卡名稱，例如 eth0、ens3。限速規則只作用於該網卡。"
     },
     "xray": {
       "title": "Xray 配置",

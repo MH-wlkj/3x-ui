@@ -953,7 +953,10 @@
         "delOrphans": "{count} کلاینت بدون اینباند حذف شد",
         "imported": "{count} کلاینت وارد شد",
         "importedMixed": "{ok} وارد شد، {failed} رد شد"
-      }
+      },
+      "upSpeed": "محدودیت آپلود (Mbps)",
+      "downSpeed": "محدودیت دانلود (Mbps)",
+      "speedLimitDesc": "0 یعنی بدون محدودیت. پنل ترافیک را در هسته بر اساس پورت inbound شکل می‌دهد؛ چند کاربر روی یک پورت سخت‌گیرانه‌ترین حد را می‌گیرند. نیازمند root و iproute2 (tc)."
     },
     "groups": {
       "title": "گروه‌ها",
@@ -1444,7 +1447,11 @@
         "pathLeadingSlash": "مسیر باید با / شروع شود"
       },
       "secretClear": "پاک کردن",
-      "secretClearUndo": "لغو پاک کردن"
+      "secretClearUndo": "لغو پاک کردن",
+      "speedLimitEnabled": "فعال‌سازی محدودیت سرعت کاربر",
+      "speedLimitEnabledDesc": "پهنای باند هر پورت inbound را در هسته شکل می‌دهد. نیازمند root و iproute2 (tc)؛ فقط لینوکس.",
+      "speedLimitInterface": "رابط شبکه برای shaping",
+      "speedLimitInterfaceDesc": "کارت شبکه‌ای که ترافیک inbound ایکس‌ری را حمل می‌کند، مثلاً eth0 یا ens3. قواعد فقط روی این رابط اعمال می‌شوند."
     },
     "xray": {
       "title": "پیکربندی ایکس‌ری",

@@ -144,6 +144,12 @@ export const SCHEMAS: Record<string, unknown> = {
       "smtpUsername": {
         "type": "string"
       },
+      "speedLimitEnabled": {
+        "type": "boolean"
+      },
+      "speedLimitInterface": {
+        "type": "string"
+      },
       "subAnnounce": {
         "type": "string"
       },
@@ -378,6 +384,8 @@ export const SCHEMAS: Record<string, unknown> = {
       "smtpPort",
       "smtpTo",
       "smtpUsername",
+      "speedLimitEnabled",
+      "speedLimitInterface",
       "subAnnounce",
       "subCertFile",
       "subClashAutoDetect",
@@ -603,6 +611,12 @@ export const SCHEMAS: Record<string, unknown> = {
         "type": "string"
       },
       "smtpUsername": {
+        "type": "string"
+      },
+      "speedLimitEnabled": {
+        "type": "boolean"
+      },
+      "speedLimitInterface": {
         "type": "string"
       },
       "subAnnounce": {
@@ -846,6 +860,8 @@ export const SCHEMAS: Record<string, unknown> = {
       "smtpPort",
       "smtpTo",
       "smtpUsername",
+      "speedLimitEnabled",
+      "speedLimitInterface",
       "subAnnounce",
       "subCertFile",
       "subClashAutoDetect",
@@ -995,6 +1011,9 @@ export const SCHEMAS: Record<string, unknown> = {
         "format": "int64",
         "type": "integer"
       },
+      "downSpeed": {
+        "type": "integer"
+      },
       "email": {
         "description": "Client email identifier",
         "type": "string"
@@ -1075,6 +1094,9 @@ export const SCHEMAS: Record<string, unknown> = {
         "format": "int64",
         "type": "integer"
       },
+      "upSpeed": {
+        "type": "integer"
+      },
       "updated_at": {
         "description": "Last update timestamp",
         "format": "int64",
@@ -1083,6 +1105,7 @@ export const SCHEMAS: Record<string, unknown> = {
     },
     "required": [
       "comment",
+      "downSpeed",
       "email",
       "enable",
       "expiryTime",
@@ -1091,7 +1114,8 @@ export const SCHEMAS: Record<string, unknown> = {
       "security",
       "subId",
       "tgId",
-      "totalGB"
+      "totalGB",
+      "upSpeed"
     ],
     "type": "object"
   },
@@ -1135,6 +1159,9 @@ export const SCHEMAS: Record<string, unknown> = {
       },
       "createdAt": {
         "format": "int64",
+        "type": "integer"
+      },
+      "downSpeed": {
         "type": "integer"
       },
       "email": {
@@ -1195,6 +1222,9 @@ export const SCHEMAS: Record<string, unknown> = {
         "format": "int64",
         "type": "integer"
       },
+      "upSpeed": {
+        "type": "integer"
+      },
       "updatedAt": {
         "format": "int64",
         "type": "integer"
@@ -1209,6 +1239,7 @@ export const SCHEMAS: Record<string, unknown> = {
       "auth",
       "comment",
       "createdAt",
+      "downSpeed",
       "email",
       "enable",
       "expiryTime",
@@ -1228,6 +1259,7 @@ export const SCHEMAS: Record<string, unknown> = {
       "subId",
       "tgId",
       "totalGB",
+      "upSpeed",
       "updatedAt",
       "uuid"
     ],
