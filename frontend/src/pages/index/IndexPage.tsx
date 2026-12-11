@@ -383,7 +383,7 @@ export default function IndexPage() {
                               checked={allSetting.speedLimitEnabled}
                               onChange={(checked) => {
                                 updateSetting({ speedLimitEnabled: checked });
-                                void savePayload({ speedLimitEnabled: checked });
+                                void savePayload({ ...allSetting, speedLimitEnabled: checked });
                               }}
                             />
                           </Space>
@@ -395,7 +395,7 @@ export default function IndexPage() {
                             value={allSetting.speedLimitInterface}
                             onChange={(event) => updateSetting({ speedLimitInterface: event.target.value })}
                             onBlur={(event) => {
-                              void savePayload({ speedLimitInterface: event.target.value });
+                              void savePayload({ ...allSetting, speedLimitInterface: event.target.value });
                             }}
                           />
                         </Col>
