@@ -36,7 +36,7 @@ import {
   ThunderboltOutlined,
 } from '@ant-design/icons';
 
-import { useTheme } from '@/hooks/useTheme';
+import { buildAntdThemeConfig } from '@/hooks/useTheme';
 import { HttpUtil, SizeFormatter } from '@/utils';
 import { setMessageInstance } from '@/utils/messageBus';
 import { QrPanel } from '@/pages/inbounds/qr';
@@ -126,7 +126,7 @@ function parseNodes(text: string): NodeLine[] {
 }
 
 export default function PortalPage() {
-  const { isDark, isUltra, antdThemeConfig } = useTheme();
+  const portalThemeConfig = useMemo(() => buildAntdThemeConfig(false, false), []);
   const [messageApi, messageContextHolder] = message.useMessage();
   useEffect(() => { setMessageInstance(messageApi); }, [messageApi]);
 
@@ -533,16 +533,11 @@ export default function PortalPage() {
     },
   ], [inboundLabel, deleteClient, openDetail, openEdit]);
 
-  const pageClass = useMemo(() => {
-    const classes = ['portal-page'];
-    if (isDark) classes.push('is-dark');
-    if (isUltra) classes.push('is-ultra');
-    return classes.join(' ');
-  }, [isDark, isUltra]);
+  const pageClass = 'portal-page';
 
   if (!token) {
     return (
-      <ConfigProvider theme={antdThemeConfig}>
+      <ConfigProvider theme={portalThemeConfig}>
         {messageContextHolder}
         <Layout className={pageClass} style={{ minHeight: '100vh', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
           <Card style={{ width: 380, boxShadow: '0 6px 24px rgba(0,0,0,0.08)' }}>
@@ -567,7 +562,7 @@ export default function PortalPage() {
   }
 
   return (
-    <ConfigProvider theme={antdThemeConfig}>
+    <ConfigProvider theme={portalThemeConfig}>
       {messageContextHolder}
       <Layout className={pageClass}>
         <Layout.Content style={{ padding: 24 }}>

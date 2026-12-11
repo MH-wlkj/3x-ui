@@ -19,6 +19,8 @@ type portalUserForm struct {
 	InboundIds   []int  `json:"inboundIds" form:"inboundIds"`
 	ClientLimit  int    `json:"clientLimit" form:"clientLimit"`
 	TrafficLimit int64  `json:"trafficLimit" form:"trafficLimit"`
+	UpSpeed      int    `json:"upSpeed" form:"upSpeed"`
+	DownSpeed    int    `json:"downSpeed" form:"downSpeed"`
 	Enable       *bool  `json:"enable" form:"enable"`
 }
 
@@ -116,7 +118,7 @@ func (a *PortalController) createUser(c *gin.Context) {
 	if form.Enable != nil {
 		enable = *form.Enable
 	}
-	if err := a.portalService.CreateUser(form.Username, form.Password, form.InboundIds, form.ClientLimit, form.TrafficLimit, enable); err != nil {
+	if err := a.portalService.CreateUser(form.Username, form.Password, form.InboundIds, form.ClientLimit, form.TrafficLimit, form.UpSpeed, form.DownSpeed, enable); err != nil {
 		pureJsonMsg(c, http.StatusOK, false, err.Error())
 		return
 	}
@@ -137,7 +139,7 @@ func (a *PortalController) updateUser(c *gin.Context) {
 	if form.Enable != nil {
 		enable = *form.Enable
 	}
-	if err := a.portalService.UpdateUser(form.Id, form.Username, form.Password, form.InboundIds, form.ClientLimit, form.TrafficLimit, enable); err != nil {
+	if err := a.portalService.UpdateUser(form.Id, form.Username, form.Password, form.InboundIds, form.ClientLimit, form.TrafficLimit, form.UpSpeed, form.DownSpeed, enable); err != nil {
 		pureJsonMsg(c, http.StatusOK, false, err.Error())
 		return
 	}

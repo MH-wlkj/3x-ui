@@ -558,24 +558,28 @@ export const EXAMPLES: Record<string, unknown> = {
   "PanelUser": {
     "clientLimit": 0,
     "createdAt": 0,
+    "downSpeed": 0,
     "enable": false,
     "id": 0,
     "inboundIds": [
       0
     ],
     "trafficLimit": 0,
+    "upSpeed": 0,
     "updatedAt": 0,
     "username": ""
   },
   "PanelUserView": {
     "clientLimit": 0,
     "createdAt": 0,
+    "downSpeed": 0,
     "enable": false,
     "id": 0,
     "inboundIds": [
       0
     ],
     "trafficLimit": 0,
+    "upSpeed": 0,
     "updatedAt": 0,
     "usedClients": 0,
     "usedTraffic": 0,
@@ -590,6 +594,7 @@ export const EXAMPLES: Record<string, unknown> = {
   "PortalClientView": {
     "createdAt": 0,
     "down": 0,
+    "downSpeed": 0,
     "email": "",
     "enable": false,
     "expiryTime": 0,
@@ -597,7 +602,8 @@ export const EXAMPLES: Record<string, unknown> = {
     "inboundTag": "",
     "subId": "",
     "totalGB": 0,
-    "up": 0
+    "up": 0,
+    "upSpeed": 0
   },
   "PortalNodeView": {
     "address": "",

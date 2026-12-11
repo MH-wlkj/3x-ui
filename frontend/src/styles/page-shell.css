@@ -223,3 +223,9 @@ body.dark .ant-dropdown-menu-item-divider {
     padding: 8px;
   }
 }
+
+.portal-page.ant-layout,
+.portal-page .ant-layout,
+.portal-page .ant-layout-content {
+  background: #ffffff;
+}

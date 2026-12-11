@@ -542,10 +542,12 @@ export interface PanelUpdateStatus {
 export interface PanelUser {
   clientLimit: number;
   createdAt: number;
+  downSpeed: number;
   enable: boolean;
   id: number;
   inboundIds: number[];
   trafficLimit: number;
+  upSpeed: number;
   updatedAt: number;
   username: string;
 }
@@ -553,10 +555,12 @@ export interface PanelUser {
 export interface PanelUserView {
   clientLimit: number;
   createdAt: number;
+  downSpeed: number;
   enable: boolean;
   id: number;
   inboundIds: number[];
   trafficLimit: number;
+  upSpeed: number;
   updatedAt: number;
   usedClients: number;
   usedTraffic: number;
@@ -571,6 +575,7 @@ export interface PortalClientLinks {
 export interface PortalClientView {
   createdAt: number;
   down: number;
+  downSpeed: number;
   email: string;
   enable: boolean;
   expiryTime: number;
@@ -579,6 +584,7 @@ export interface PortalClientView {
   subId: string;
   totalGB: number;
   up: number;
+  upSpeed: number;
 }
 
 export interface PortalNodeView {

@@ -46,7 +46,8 @@ type User struct {
 // set of inbounds through the user portal. ClientLimit caps the total number
 // of clients the tenant may create (0 = unlimited); TrafficLimit is the
 // default per-client traffic cap in bytes the tenant's clients are created
-// with (0 = unlimited).
+// with (0 = unlimited). UpSpeed and DownSpeed are the per-client bandwidth
+// ceilings in Mbps every client of this tenant is created with (0 = unlimited).
 type PanelUser struct {
 	Id           int    `json:"id" gorm:"primaryKey;autoIncrement"`
 	Username     string `json:"username" gorm:"uniqueIndex"`
@@ -54,6 +55,8 @@ type PanelUser struct {
 	InboundIds   []int  `json:"inboundIds" gorm:"serializer:json"`
 	ClientLimit  int    `json:"clientLimit"`
 	TrafficLimit int64  `json:"trafficLimit"`
+	UpSpeed      int    `json:"upSpeed"`
+	DownSpeed    int    `json:"downSpeed"`
 	Enable       bool   `json:"enable" gorm:"default:true"`
 	CreatedAt    int64  `json:"createdAt"`
 	UpdatedAt    int64  `json:"updatedAt"`

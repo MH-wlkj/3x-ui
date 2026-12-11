@@ -47,6 +47,8 @@ interface UserFormValues {
   inboundIds: number[];
   clientLimit: number;
   trafficLimit: number;
+  upSpeed: number;
+  downSpeed: number;
   enable: boolean;
 }
 
@@ -93,7 +95,7 @@ export default function UsersPage() {
   const openCreate = () => {
     setEditing(null);
     form.resetFields();
-    form.setFieldsValue({ inboundIds: [], clientLimit: 0, trafficLimit: 0, enable: true });
+    form.setFieldsValue({ inboundIds: [], clientLimit: 0, trafficLimit: 0, upSpeed: 0, downSpeed: 0, enable: true });
     setModalOpen(true);
   };
 
@@ -107,6 +109,8 @@ export default function UsersPage() {
       inboundIds: user.inboundIds ?? [],
       clientLimit: user.clientLimit,
       trafficLimit: Math.round((user.trafficLimit || 0) / SizeFormatter.ONE_GB),
+      upSpeed: user.upSpeed || 0,
+      downSpeed: user.downSpeed || 0,
       enable: user.enable,
     });
     setModalOpen(true);
@@ -121,6 +125,8 @@ export default function UsersPage() {
         ...values,
         id: editing?.id,
         trafficLimit: Math.round((values.trafficLimit || 0) * SizeFormatter.ONE_GB),
+        upSpeed: Number(values.upSpeed) || 0,
+        downSpeed: Number(values.downSpeed) || 0,
       };
       const msg = await HttpUtil.post(url, payload, JSON_HEADERS);
       if (msg?.success) {
@@ -188,6 +194,19 @@ export default function UsersPage() {
       key: 'clientLimit',
       width: 110,
       render: (v: number) => (v > 0 ? `${v} 个` : '不限'),
+    },
+    {
+      title: '单客户端限速',
+      key: 'speed',
+      width: 150,
+      render: (_v, r) => {
+        if (!r.upSpeed && !r.downSpeed) return <Tag>不限</Tag>;
+        return (
+          <Text style={{ fontSize: 12 }}>
+            ↑ {r.upSpeed > 0 ? `${r.upSpeed} Mbps` : '不限'} · ↓ {r.downSpeed > 0 ? `${r.downSpeed} Mbps` : '不限'}
+          </Text>
+        );
+      },
     },
     {
       title: '流量使用 (总/已用/剩余)',
@@ -317,6 +336,12 @@ export default function UsersPage() {
           </Form.Item>
           <Form.Item name="trafficLimit" label="流量限制 (GB)（0 = 不限，用户客户端默认且不能超过）">
             <InputNumber min={0} style={{ width: '100%' }} placeholder="每个客户端的默认流量上限" />
+          </Form.Item>
+          <Form.Item name="upSpeed" label="单客户端上行限速 (Mbps)（0 = 不限）">
+            <InputNumber min={0} style={{ width: '100%' }} placeholder="该用户新建客户端默认上传限速" addonAfter="Mbps" />
+          </Form.Item>
+          <Form.Item name="downSpeed" label="单客户端下行限速 (Mbps)（0 = 不限）">
+            <InputNumber min={0} style={{ width: '100%' }} placeholder="该用户新建客户端默认下载限速" addonAfter="Mbps" />
           </Form.Item>
           <Form.Item name="enable" label="启用账号" valuePropName="checked">
             <Switch />

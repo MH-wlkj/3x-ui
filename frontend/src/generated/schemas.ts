@@ -2330,13 +2330,16 @@ export const SCHEMAS: Record<string, unknown> = {
     "type": "object"
   },
   "PanelUser": {
-    "description": "PanelUser represents a tenant account that manages clients on a restricted\nset of inbounds through the user portal. ClientLimit caps the total number\nof clients the tenant may create (0 = unlimited); TrafficLimit is the\ndefault per-client traffic cap in bytes the tenant's clients are created\nwith (0 = unlimited).",
+    "description": "PanelUser represents a tenant account that manages clients on a restricted\nset of inbounds through the user portal. ClientLimit caps the total number\nof clients the tenant may create (0 = unlimited); TrafficLimit is the\ndefault per-client traffic cap in bytes the tenant's clients are created\nwith (0 = unlimited). UpSpeed and DownSpeed are the per-client bandwidth\nceilings in Mbps every client of this tenant is created with (0 = unlimited).",
     "properties": {
       "clientLimit": {
         "type": "integer"
       },
       "createdAt": {
         "format": "int64",
+        "type": "integer"
+      },
+      "downSpeed": {
         "type": "integer"
       },
       "enable": {
@@ -2355,6 +2358,9 @@ export const SCHEMAS: Record<string, unknown> = {
         "format": "int64",
         "type": "integer"
       },
+      "upSpeed": {
+        "type": "integer"
+      },
       "updatedAt": {
         "format": "int64",
         "type": "integer"
@@ -2366,10 +2372,12 @@ export const SCHEMAS: Record<string, unknown> = {
     "required": [
       "clientLimit",
       "createdAt",
+      "downSpeed",
       "enable",
       "id",
       "inboundIds",
       "trafficLimit",
+      "upSpeed",
       "updatedAt",
       "username"
     ],
@@ -2385,6 +2393,9 @@ export const SCHEMAS: Record<string, unknown> = {
         "format": "int64",
         "type": "integer"
       },
+      "downSpeed": {
+        "type": "integer"
+      },
       "enable": {
         "type": "boolean"
       },
@@ -2399,6 +2410,9 @@ export const SCHEMAS: Record<string, unknown> = {
       },
       "trafficLimit": {
         "format": "int64",
+        "type": "integer"
+      },
+      "upSpeed": {
         "type": "integer"
       },
       "updatedAt": {
@@ -2419,10 +2433,12 @@ export const SCHEMAS: Record<string, unknown> = {
     "required": [
       "clientLimit",
       "createdAt",
+      "downSpeed",
       "enable",
       "id",
       "inboundIds",
       "trafficLimit",
+      "upSpeed",
       "updatedAt",
       "usedClients",
       "usedTraffic",
@@ -2460,6 +2476,9 @@ export const SCHEMAS: Record<string, unknown> = {
         "format": "int64",
         "type": "integer"
       },
+      "downSpeed": {
+        "type": "integer"
+      },
       "email": {
         "type": "string"
       },
@@ -2486,11 +2505,15 @@ export const SCHEMAS: Record<string, unknown> = {
       "up": {
         "format": "int64",
         "type": "integer"
+      },
+      "upSpeed": {
+        "type": "integer"
       }
     },
     "required": [
       "createdAt",
       "down",
+      "downSpeed",
       "email",
       "enable",
       "expiryTime",
@@ -2498,7 +2521,8 @@ export const SCHEMAS: Record<string, unknown> = {
       "inboundTag",
       "subId",
       "totalGB",
-      "up"
+      "up",
+      "upSpeed"
     ],
     "type": "object"
   },

@@ -59,6 +59,8 @@ type PanelUserView struct {
 	InboundIds   []int  `json:"inboundIds"`
 	ClientLimit  int    `json:"clientLimit"`
 	TrafficLimit int64  `json:"trafficLimit"`
+	UpSpeed      int    `json:"upSpeed"`
+	DownSpeed    int    `json:"downSpeed"`
 	Enable       bool   `json:"enable"`
 	CreatedAt    int64  `json:"createdAt"`
 	UpdatedAt    int64  `json:"updatedAt"`
@@ -83,6 +85,8 @@ func (s *PortalService) ListUsers() ([]PanelUserView, error) {
 			InboundIds:   u.InboundIds,
 			ClientLimit:  u.ClientLimit,
 			TrafficLimit: u.TrafficLimit,
+			UpSpeed:      u.UpSpeed,
+			DownSpeed:    u.DownSpeed,
 			Enable:       u.Enable,
 			CreatedAt:    u.CreatedAt,
 			UpdatedAt:    u.UpdatedAt,
@@ -95,7 +99,7 @@ func (s *PortalService) ListUsers() ([]PanelUserView, error) {
 
 // CreateUser persists a new tenant account. An empty password is rejected; the
 // stored value is always the bcrypt hash.
-func (s *PortalService) CreateUser(username, password string, inboundIds []int, clientLimit int, trafficLimit int64, enable bool) error {
+func (s *PortalService) CreateUser(username, password string, inboundIds []int, clientLimit int, trafficLimit int64, upSpeed, downSpeed int, enable bool) error {
 	if strings.TrimSpace(username) == "" {
 		return common.NewError("username is required")
 	}
@@ -113,6 +117,8 @@ func (s *PortalService) CreateUser(username, password string, inboundIds []int, 
 		InboundIds:   inboundIds,
 		ClientLimit:  clientLimit,
 		TrafficLimit: trafficLimit,
+		UpSpeed:      upSpeed,
+		DownSpeed:    downSpeed,
 		Enable:       enable,
 		CreatedAt:    now,
 		UpdatedAt:    now,
@@ -122,7 +128,7 @@ func (s *PortalService) CreateUser(username, password string, inboundIds []int, 
 
 // UpdateUser edits a tenant account. A blank username/password leaves the
 // existing value untouched.
-func (s *PortalService) UpdateUser(id int, username, password string, inboundIds []int, clientLimit int, trafficLimit int64, enable bool) error {
+func (s *PortalService) UpdateUser(id int, username, password string, inboundIds []int, clientLimit int, trafficLimit int64, upSpeed, downSpeed int, enable bool) error {
 	var u model.PanelUser
 	if err := database.GetDB().First(&u, id).Error; err != nil {
 		return err
@@ -140,6 +146,8 @@ func (s *PortalService) UpdateUser(id int, username, password string, inboundIds
 	u.InboundIds = inboundIds
 	u.ClientLimit = clientLimit
 	u.TrafficLimit = trafficLimit
+	u.UpSpeed = upSpeed
+	u.DownSpeed = downSpeed
 	u.Enable = enable
 	u.UpdatedAt = time.Now().UnixMilli()
 	return database.GetDB().Save(&u).Error
@@ -296,6 +304,8 @@ func (s *PortalService) CreateClient(user *model.PanelUser, req *CreateClientReq
 	client := model.Client{
 		Email:      strings.TrimSpace(req.Email),
 		TotalGB:    s.applyTrafficLimit(user, req.TotalGB),
+		UpSpeed:    user.UpSpeed,
+		DownSpeed:  user.DownSpeed,
 		ExpiryTime: req.ExpiryTime,
 		Flow:       req.Flow,
 		Enable:     true,
@@ -341,6 +351,8 @@ func (s *PortalService) CreateClients(user *model.PanelUser, req *CreateClientsR
 			Client: model.Client{
 				Email:      strings.TrimSpace(c.Email),
 				TotalGB:    s.applyTrafficLimit(user, c.TotalGB),
+				UpSpeed:    user.UpSpeed,
+				DownSpeed:  user.DownSpeed,
 				ExpiryTime: c.ExpiryTime,
 				Flow:       c.Flow,
 				Enable:     true,
@@ -365,6 +377,8 @@ type PortalClientView struct {
 	Up         int64  `json:"up"`
 	Down       int64  `json:"down"`
 	TotalGB    int64  `json:"totalGB"`
+	UpSpeed    int    `json:"upSpeed"`
+	DownSpeed  int    `json:"downSpeed"`
 	ExpiryTime int64  `json:"expiryTime"`
 	CreatedAt  int64  `json:"createdAt"`
 }
@@ -396,6 +410,8 @@ func (s *PortalService) ListClients(user *model.PanelUser) ([]PortalClientView, 
 				InboundTag: inbound.Tag,
 				Enable:     cl.Enable,
 				TotalGB:    cl.TotalGB,
+				UpSpeed:    cl.UpSpeed,
+				DownSpeed:  cl.DownSpeed,
 				ExpiryTime: cl.ExpiryTime,
 				CreatedAt:  cl.CreatedAt,
 			}
@@ -700,6 +716,8 @@ func (s *PortalService) UpdateClient(user *model.PanelUser, email string, update
 			updated.Flow = cl.Flow
 		}
 	}
+	updated.UpSpeed = user.UpSpeed
+	updated.DownSpeed = user.DownSpeed
 	updated.Group = groupTag(user.Id)
 	return (&service.ClientService{}).UpdateByEmail(inboundSvc, email, *updated)
 }
