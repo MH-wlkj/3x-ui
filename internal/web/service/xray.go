@@ -997,6 +997,7 @@ func (s *XrayService) RestartXray(isForce bool) error {
 		configUnchanged := p.GetConfig().Equals(xrayConfig)
 		if !isForce && configUnchanged && !isNeedXrayRestart.Load() {
 			logger.Debug("It does not need to restart Xray")
+			s.ApplySpeedLimits(xrayConfig)
 			return nil
 		}
 		if !isForce && !configUnchanged && s.tryHotApply(xrayConfig) {

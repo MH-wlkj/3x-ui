@@ -1,6 +1,15 @@
 package netlimit
 
-import "strings"
+import (
+	"strings"
+)
+
+/*
+DefaultInterface is the placeholder shipped in the settings table. It names
+no specific host, so autodetect treats it as "not configured yet" and replaces
+it with the interface the host actually routes through.
+*/
+const DefaultInterface = "eth0"
 
 /*
 PortLimit is one inbound port that must be shaped on the host interface.
@@ -31,9 +40,25 @@ func Supported() bool {
 func normalizeInterface(iface string) string {
 	trimmed := strings.TrimSpace(iface)
 	if trimmed == "" {
-		return "eth0"
+		return DefaultInterface
 	}
 	return trimmed
+}
+
+/*
+parseDefaultRouteInterface pulls the interface name out of `ip route` output,
+which carries it as the field right after "dev" on the default-route line.
+*/
+func parseDefaultRouteInterface(out string) string {
+	for _, line := range strings.Split(out, "\n") {
+		fields := strings.Fields(line)
+		for i, field := range fields {
+			if field == "dev" && i+1 < len(fields) {
+				return fields[i+1]
+			}
+		}
+	}
+	return ""
 }
 
 func normalizeLimits(limits []PortLimit) []PortLimit {

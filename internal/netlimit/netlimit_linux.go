@@ -5,6 +5,7 @@ package netlimit
 import (
 	"errors"
 	"fmt"
+	"net"
 	"os/exec"
 	"strings"
 
@@ -123,6 +124,70 @@ func classIDForPort(port int) string {
 		return "1:FFFE"
 	}
 	return fmt.Sprintf("1:%X", port)
+}
+
+/*
+DetectInterface names the interface this host reaches the internet through,
+so a fresh panel never has to guess between eth0, ens3 and venet0. The default
+route is authoritative; when the host has no route table (some containers) the
+first physical interface carrying a routable IPv4 address takes over.
+*/
+func DetectInterface() (string, error) {
+	iface := parseDefaultRouteInterface(routeOutput("ip", "-o", "route", "show", "default"))
+	if iface == "" {
+		iface = parseDefaultRouteInterface(routeOutput("ip", "route", "show", "default"))
+	}
+	if iface != "" {
+		return iface, nil
+	}
+	return fallbackInterface()
+}
+
+func routeOutput(args ...string) string {
+	out, err := exec.Command("ip", args...).CombinedOutput()
+	if err != nil {
+		logger.Debug("ip route probe failed:", err)
+		return ""
+	}
+	return string(out)
+}
+
+func fallbackInterface() (string, error) {
+	ifaces, err := net.Interfaces()
+	if err != nil {
+		return "", err
+	}
+	first := ""
+	for _, iface := range ifaces {
+		if iface.Flags&net.FlagLoopback != 0 || isVirtualName(iface.Name) {
+			continue
+		}
+		if first == "" {
+			first = iface.Name
+		}
+		addrs, addrErr := iface.Addrs()
+		if addrErr != nil {
+			continue
+		}
+		for _, addr := range addrs {
+			if ipnet, ok := addr.(*net.IPNet); ok && ipnet.IP.To4() != nil && !ipnet.IP.IsLinkLocalUnicast() {
+				return iface.Name, nil
+			}
+		}
+	}
+	if first == "" {
+		return "", errors.New("no usable host interface found")
+	}
+	return first, nil
+}
+
+func isVirtualName(name string) bool {
+	return strings.HasPrefix(name, "docker") ||
+		strings.HasPrefix(name, "veth") ||
+		strings.HasPrefix(name, "br-") ||
+		strings.HasPrefix(name, "virbr") ||
+		strings.HasPrefix(name, "tun") ||
+		strings.HasPrefix(name, "tap")
 }
 
 func run(args ...string) error {

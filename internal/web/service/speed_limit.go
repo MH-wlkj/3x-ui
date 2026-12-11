@@ -1,6 +1,8 @@
 package service
 
 import (
+	"strconv"
+
 	"github.com/mhsanaei/3x-ui/v3/internal/database/model"
 	"github.com/mhsanaei/3x-ui/v3/internal/logger"
 	"github.com/mhsanaei/3x-ui/v3/internal/netlimit"
@@ -154,4 +156,67 @@ func (s *XrayService) ClearSpeedLimits() {
 	if err := netlimit.Apply(iface, nil); err != nil {
 		logger.Warning("speed limit rules not cleared:", err)
 	}
+}
+
+/*
+AutoDetectSpeedLimit matches the speed-limit switch to the host the panel
+runs on, so a fresh deploy needs no manual interface hunt: tc availability
+decides whether shaping is possible at all, the host's default route decides
+which interface carries it, and the switch turns on by itself. The stored
+interface is only replaced while it still holds the shipped placeholder, so
+an operator's explicit choice survives restarts.
+*/
+func (s *SettingService) AutoDetectSpeedLimit() {
+	if !netlimit.Supported() {
+		logger.Info("speed limit auto-detect skipped: tc unavailable on this host")
+		return
+	}
+	iface, err := netlimit.DetectInterface()
+	if err != nil || iface == "" {
+		logger.Warning("speed limit auto-detect skipped:", err)
+		return
+	}
+	currentIface, err := s.getString("speedLimitInterface")
+	if err != nil {
+		logger.Warning("speed limit auto-detect skipped: reading current interface:", err)
+		return
+	}
+	enabled := false
+	if raw, err := s.getBool("speedLimitEnabled"); err == nil {
+		enabled = raw
+	}
+	nextIface, nextEnabled, changed := planSpeedLimitAutodetect(currentIface, iface, enabled)
+	if !changed {
+		return
+	}
+	if err := s.saveSetting("speedLimitInterface", nextIface); err != nil {
+		logger.Warning("speed limit auto-detect: saving interface:", err)
+		return
+	}
+	if err := s.saveSetting("speedLimitEnabled", strconv.FormatBool(nextEnabled)); err != nil {
+		logger.Warning("speed limit auto-detect: saving switch:", err)
+		return
+	}
+	logger.Info("speed limit auto-detected on interface", iface)
+	(&XrayService{}).ApplySpeedLimits(nil)
+}
+
+/*
+planSpeedLimitAutodetect is the pure decision behind AutoDetectSpeedLimit:
+the placeholder or empty interface is replaced by the detected one, the
+switch turns on, and an already-explicit interface or a fully configured
+state is left untouched.
+*/
+func planSpeedLimitAutodetect(currentIface string, detectedIface string, enabled bool) (string, bool, bool) {
+	if detectedIface == "" {
+		return currentIface, enabled, false
+	}
+	iface := currentIface
+	if currentIface == "" || currentIface == netlimit.DefaultInterface {
+		iface = detectedIface
+	}
+	if iface == currentIface && enabled {
+		return currentIface, enabled, false
+	}
+	return iface, true, true
 }
