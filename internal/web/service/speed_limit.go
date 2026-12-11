@@ -1,6 +1,7 @@
 package service
 
 import (
+	"github.com/mhsanaei/3x-ui/v3/internal/database/model"
 	"github.com/mhsanaei/3x-ui/v3/internal/logger"
 	"github.com/mhsanaei/3x-ui/v3/internal/netlimit"
 	"github.com/mhsanaei/3x-ui/v3/internal/xray"
@@ -31,6 +32,46 @@ func CollectPortLimits(cfg *xray.Config) []netlimit.PortLimit {
 			continue
 		}
 		clients, err := ParseInboundSettingsClients(string(inbound.Settings))
+		if err != nil {
+			continue
+		}
+		for _, client := range clients {
+			if !client.Enable {
+				continue
+			}
+			if client.UpSpeed <= 0 && client.DownSpeed <= 0 {
+				continue
+			}
+			entry, ok := byPort[inbound.Port]
+			if !ok {
+				entry = netlimit.PortLimit{Port: inbound.Port}
+			}
+			entry.UpMbps = tightestCeiling(entry.UpMbps, client.UpSpeed)
+			entry.DownMbps = tightestCeiling(entry.DownMbps, client.DownSpeed)
+			byPort[inbound.Port] = entry
+		}
+	}
+	limits := make([]netlimit.PortLimit, 0, len(byPort))
+	for _, entry := range byPort {
+		limits = append(limits, entry)
+	}
+	return limits
+}
+
+/*
+CollectPortLimitsFromInbounds does the same folding as CollectPortLimits but
+
+	reads the panel's own inbound rows. The generated xray config drops the
+	speed fields because Xray has no use for them, so the database is the only
+	place that still carries every client's ceiling.
+*/
+func CollectPortLimitsFromInbounds(inbounds []*model.Inbound) []netlimit.PortLimit {
+	byPort := make(map[int]netlimit.PortLimit)
+	for _, inbound := range inbounds {
+		if inbound == nil || inbound.Port <= 0 || inbound.Settings == "" {
+			continue
+		}
+		clients, err := ParseInboundSettingsClients(inbound.Settings)
 		if err != nil {
 			continue
 		}
@@ -89,7 +130,13 @@ func (s *XrayService) ApplySpeedLimits(cfg *xray.Config) {
 		logger.Warning("speed limit interface unavailable:", err)
 		return
 	}
-	if err := netlimit.Apply(iface, CollectPortLimits(cfg)); err != nil {
+	limits := CollectPortLimits(cfg)
+	if inbounds, err := (&InboundService{}).GetAllInbounds(); err == nil {
+		limits = CollectPortLimitsFromInbounds(inbounds)
+	} else {
+		logger.Warning("speed limit inbounds unavailable:", err)
+	}
+	if err := netlimit.Apply(iface, limits); err != nil {
 		logger.Warning("speed limit rules not applied:", err)
 	}
 }

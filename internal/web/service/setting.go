@@ -1166,8 +1166,9 @@ func (s *SettingService) UpdateAllSetting(allSetting *entity.AllSetting, clears 
 	t := reflect.TypeFor[entity.AllSetting]()
 	fields := reflect_util.GetFields(t)
 
+	var speedLimitChanged bool
 	db := database.GetDB()
-	return db.Transaction(func(tx *gorm.DB) error {
+	err := db.Transaction(func(tx *gorm.DB) error {
 		var existing []*model.Setting
 		if err := tx.Find(&existing).Error; err != nil {
 			return err
@@ -1184,6 +1185,9 @@ func (s *SettingService) UpdateAllSetting(allSetting *entity.AllSetting, clears 
 				if st.Value == value {
 					continue
 				}
+				if key == "speedLimitEnabled" || key == "speedLimitInterface" {
+					speedLimitChanged = true
+				}
 				st.Value = value
 				if err := tx.Save(st).Error; err != nil {
 					return err
@@ -1196,6 +1200,13 @@ func (s *SettingService) UpdateAllSetting(allSetting *entity.AllSetting, clears 
 		}
 		return nil
 	})
+	if err != nil {
+		return err
+	}
+	if speedLimitChanged {
+		(&XrayService{}).ApplySpeedLimits(nil)
+	}
+	return nil
 }
 
 func validateSubUserAgentRegexes(allSetting *entity.AllSetting) error {
