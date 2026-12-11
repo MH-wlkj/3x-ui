@@ -1,0 +1,2 @@
+function e(e){let t=e.trim().replace(/^v/,``).split(`.`);if(t.length!==3)return null;let n=[];for(let e of t){if(!/^\d+$/.test(e))return null;n.push(Number(e))}return[n[0],n[1],n[2]]}function t(e){let t=(e||``).trim();if(!t)return``;let n=t.replace(/^v/i,``);return/^\d/.test(n)?`v${n}`:t}function n(t,n){if(!t||!n)return!1;let r=e(t),i=e(n);if(!r||!i)return t.trim().replace(/^v/,``)!==n.trim().replace(/^v/,``);for(let e=0;e<3;e++){if(r[e]>i[e])return!0;if(r[e]<i[e])return!1}return!1}export{n,t};
+//# sourceMappingURL=panel-version-UmJyLRz4.js.map

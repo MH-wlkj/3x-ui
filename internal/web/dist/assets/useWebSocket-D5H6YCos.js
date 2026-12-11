@@ -1,0 +1,2 @@
+import{a as e}from"./rolldown-runtime-CNC7AqOf.js";import{ea as t}from"./vendor-DtR0fzYA.js";import{i as n}from"./index-C62a2TtI.js";var r=e(t(),1),i=null;function a(){return i||(i=new n(typeof window<`u`&&window.X_UI_BASE_PATH||``),i)}function o(e){(0,r.useEffect)(()=>{let t=a(),n=Object.entries(e);for(let[e,r]of n)t.on(e,r);return t.connect(),()=>{for(let[e,r]of n)t.off(e,r)}},[])}export{o as t};
+//# sourceMappingURL=useWebSocket-D5H6YCos.js.map

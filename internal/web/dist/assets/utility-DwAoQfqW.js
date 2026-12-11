@@ -1,0 +1,2 @@
+import{a as e}from"./rolldown-runtime-CNC7AqOf.js";import{ea as t}from"./vendor-DtR0fzYA.js";import{t as n}from"./vendor-react-DiK4U9sA.js";var r=e(t(),1),i=n();function a({when:e,fallback:t=null,children:n}){let[a,o]=(0,r.useState)(e);return(0,r.useEffect)(()=>{e&&!a&&o(!0)},[e,a]),a?(0,i.jsx)(r.Suspense,{fallback:t,children:n}):null}export{a as t};
+//# sourceMappingURL=utility-DwAoQfqW.js.map

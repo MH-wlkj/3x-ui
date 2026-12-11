@@ -1,0 +1,2 @@
+import{l as e}from"./utils-d3te0tzu.js";function t(t,n,r){if(!t.success||t.obj==null)return t;let i=n.safeParse(t.obj);return i.success?new e(t.success,t.msg,i.data):(console.warn(`[zod] ${r} response failed validation`,i.error.issues),t)}export{t};
+//# sourceMappingURL=zodValidate-BUoNpPb-.js.map

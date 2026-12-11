@@ -1,0 +1,2 @@
+import{ni as e}from"./vendor-DtR0fzYA.js";var t=e([``,`xtls-rprx-vision`,`xtls-rprx-vision-udp443`]),n=Object.freeze({VISION:`xtls-rprx-vision`,VISION_UDP443:`xtls-rprx-vision-udp443`});export{n,t};
+//# sourceMappingURL=flow-l95aIfPU.js.map

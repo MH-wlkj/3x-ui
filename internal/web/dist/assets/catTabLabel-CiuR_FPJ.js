@@ -1,0 +1,2 @@
+import{a as e}from"./rolldown-runtime-CNC7AqOf.js";import{Z as t}from"./vendor-antd-BBmsooQb.js";import{ea as n}from"./vendor-DtR0fzYA.js";import{t as r}from"./vendor-react-DiK4U9sA.js";var i=e(n(),1),a=r();function o(e,n,r){return r?(0,a.jsx)(t,{title:n,children:typeof n==`string`&&(0,i.isValidElement)(e)?(0,i.cloneElement)(e,{"aria-label":n}):e}):(0,a.jsxs)(`span`,{style:{display:`inline-flex`,alignItems:`center`,gap:8},children:[e,(0,a.jsx)(`span`,{children:n})]})}export{o as t};
+//# sourceMappingURL=catTabLabel-CiuR_FPJ.js.map
