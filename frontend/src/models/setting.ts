@@ -52,7 +52,7 @@ export class AllSetting {
   externalTrafficInformEnable = false;
   externalTrafficInformURI = '';
   restartXrayOnClientDisable = true;
-  speedLimitEnabled = false;
+  speedLimitEnabled = true;
   speedLimitInterface = 'eth0';
   subCertFile = '';
   subKeyFile = '';

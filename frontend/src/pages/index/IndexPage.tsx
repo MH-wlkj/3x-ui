@@ -5,6 +5,7 @@ import {
   Card,
   Col,
   ConfigProvider,
+  Input,
   Layout,
   message,
   Modal,
@@ -13,6 +14,7 @@ import {
   Space,
   Spin,
   Statistic,
+  Switch,
   Tag,
   Tooltip,
 } from 'antd';
@@ -42,6 +44,7 @@ import { formatPanelVersion } from '@/lib/panel-version';
 import { activateOnKey } from '@/utils/a11y';
 import { useTheme } from '@/hooks/useTheme';
 import { useStatusQuery } from '@/api/queries/useStatusQuery';
+import { useAllSettings } from '@/api/queries/useAllSettings';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import AppSidebar from '@/layouts/AppSidebar';
 import { LazyMount } from '@/components/utility';
@@ -63,6 +66,7 @@ export default function IndexPage() {
   const { t } = useTranslation();
   const { isDark, isUltra, antdThemeConfig } = useTheme();
   const { status, fetched, fetchError, refresh } = useStatusQuery();
+  const { allSetting, updateSetting, savePayload } = useAllSettings();
   const { isMobile } = useMediaQuery();
   const [messageApi, messageContextHolder] = message.useMessage();
   useEffect(() => { setMessageInstance(messageApi); }, [messageApi]);
@@ -363,6 +367,36 @@ export default function IndexPage() {
                             value={SizeFormatter.sizeFormat(status.netIO.down)}
                             prefix={<ArrowDownOutlined />}
                             suffix="/s"
+                          />
+                        </Col>
+                      </Row>
+                    </Card>
+                  </Col>
+
+                  <Col xs={24} lg={12}>
+                    <Card title={t('pages.settings.speedLimitEnabled')} hoverable>
+                      <Row gutter={[8, 12]} align="middle">
+                        <Col span={24}>
+                          <Space style={{ width: '100%', justifyContent: 'space-between' }}>
+                            <span>{t('pages.settings.speedLimitEnabledDesc')}</span>
+                            <Switch
+                              checked={allSetting.speedLimitEnabled}
+                              onChange={(checked) => {
+                                updateSetting({ speedLimitEnabled: checked });
+                                void savePayload({ speedLimitEnabled: checked });
+                              }}
+                            />
+                          </Space>
+                        </Col>
+                        <Col span={24}>
+                          <Input
+                            addonBefore={t('pages.settings.speedLimitInterface')}
+                            placeholder="eth0"
+                            value={allSetting.speedLimitInterface}
+                            onChange={(event) => updateSetting({ speedLimitInterface: event.target.value })}
+                            onBlur={(event) => {
+                              void savePayload({ speedLimitInterface: event.target.value });
+                            }}
                           />
                         </Col>
                       </Row>

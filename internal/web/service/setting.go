@@ -149,7 +149,7 @@ var defaultValueMap = map[string]string{
 	"ldapDefaultExpiryDays":  "0",
 	"ldapDefaultLimitIP":     "0",
 
-	"speedLimitEnabled":   "false",
+	"speedLimitEnabled":   "true",
 	"speedLimitInterface": "eth0",
 
 	// Event bus — per-subscriber event filtering (empty = all disabled)
