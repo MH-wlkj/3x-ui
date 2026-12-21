@@ -956,7 +956,7 @@
       },
       "upSpeed": "Batas unggah (Mbps)",
       "downSpeed": "Batas unduh (Mbps)",
-      "speedLimitDesc": "0 berarti tanpa batas. Panel membentuk lalu lintas di kernel per port inbound: beberapa klien pada satu port mewarisi batas paling ketat. Butuh root dan iproute2 (tc)."
+      "speedLimitDesc": "0 berarti tanpa batas. Panel membentuk lalu lintas di kernel per alamat sumber klien yang teramati: semua inbound milik satu klien berbagi batasnya, dan klien dengan alamat yang sama mewarisi batas paling ketat. Butuh root, iproute2 (tc), dan statistik online inti (statsUserOnline)."
     },
     "groups": {
       "title": "Grup",
@@ -1449,7 +1449,7 @@
       "secretClear": "Hapus",
       "secretClearUndo": "Batalkan hapus",
       "speedLimitEnabled": "Aktifkan batas kecepatan klien",
-      "speedLimitEnabledDesc": "Membentuk bandwidth per port inbound di kernel. Butuh root dan iproute2 (tc); hanya Linux.",
+      "speedLimitEnabledDesc": "Membentuk bandwidth per alamat klien di kernel. Butuh root dan iproute2 (tc); hanya Linux.",
       "speedLimitInterface": "Antarmuka shaping",
       "speedLimitInterfaceDesc": "Kartu jaringan yang membawa lalu lintas inbound, misalnya eth0 atau ens3. Aturan hanya berlaku pada antarmuka ini."
     },

@@ -956,7 +956,7 @@
       },
       "upSpeed": "上行限速 (Mbps)",
       "downSpeed": "下行限速 (Mbps)",
-      "speedLimitDesc": "0 表示不限速。面板按入站端口在内核整形：同一端口上的多个客户端取最严格的限速值；需要 root 权限与 iproute2 (tc)。"
+      "speedLimitDesc": "0 表示不限速。面板按客户端实际来源地址在内核整形：同一客户端的多个入站共用该客户端限速，共享同一地址的客户端取最严格的限速值；需要 root 权限、iproute2 (tc) 以及内核在线统计（statsUserOnline）。"
     },
     "groups": {
       "title": "分组",
@@ -1449,7 +1449,7 @@
       "secretClear": "清除",
       "secretClearUndo": "撤销清除",
       "speedLimitEnabled": "启用客户端限速",
-      "speedLimitEnabledDesc": "使用内核整形按入站端口限制上下行带宽。需要 root 权限与 iproute2 (tc)，仅 Linux 生效。",
+      "speedLimitEnabledDesc": "使用内核按客户端地址限制上下行带宽。需要 root 权限与 iproute2 (tc)，仅 Linux 生效。",
       "speedLimitInterface": "限速网卡",
       "speedLimitInterfaceDesc": "承载 Xray 入站流量的网卡名，例如 eth0、ens3。限速规则只作用于该网卡。"
     },

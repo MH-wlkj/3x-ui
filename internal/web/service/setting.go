@@ -1204,7 +1204,7 @@ func (s *SettingService) UpdateAllSetting(allSetting *entity.AllSetting, clears 
 		return err
 	}
 	if speedLimitChanged {
-		(&XrayService{}).ApplySpeedLimits(nil)
+		(&XrayService{}).ApplySpeedLimits()
 	}
 	return nil
 }

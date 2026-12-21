@@ -106,6 +106,7 @@ func (j *XrayTrafficJob) Run() {
 		if err := j.inboundService.BumpClientsLastOnline(idleOnline); err != nil {
 			logger.Warning("bump last online for connected clients failed:", err)
 		}
+		j.xrayService.ReconcileClientSpeedLimits(onlineUsers)
 	}
 	// Pair the email signal with the inbound tags that moved bytes this poll.
 	// Xray's user>>>email counter aggregates across every inbound a client is

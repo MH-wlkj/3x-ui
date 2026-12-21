@@ -956,7 +956,7 @@
       },
       "upSpeed": "上り速度制限 (Mbps)",
       "downSpeed": "下り速度制限 (Mbps)",
-      "speedLimitDesc": "0 は無制限です。パネルは受信ポート単位でカーネル側の shaping を行います。同じポートを共有する複数クライアントは最も厳しい制限が適用されます。root 権限と iproute2 (tc) が必要です。"
+      "speedLimitDesc": "0 は無制限です。パネルはクライアントの実際の送信元アドレス単位でカーネル側の shaping を行います。同一クライアントの複数 inbound は 1 つの制限を共有し、同じアドレスを共有するクライアントには最も厳しい制限が適用されます。root 権限、iproute2 (tc)、およびコアのオンライン統計（statsUserOnline）が必要です。"
     },
     "groups": {
       "title": "グループ",
@@ -1449,7 +1449,7 @@
       "secretClear": "クリア",
       "secretClearUndo": "クリアを取り消す",
       "speedLimitEnabled": "クライアント速度制限を有効化",
-      "speedLimitEnabledDesc": "受信ポート単位でカーネル側の帯域制御を行います。root 権限と iproute2 (tc) が必要で、Linux のみ対応します。",
+      "speedLimitEnabledDesc": "クライアントのアドレス単位でカーネル側の帯域制御を行います。root 権限と iproute2 (tc) が必要で、Linux のみ対応します。",
       "speedLimitInterface": "整形インターフェース",
       "speedLimitInterfaceDesc": "受信トラフィックを運ぶ NIC（例: eth0、ens3）。ルールはこのインターフェースにのみ適用されます。"
     },

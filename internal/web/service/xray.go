@@ -997,12 +997,12 @@ func (s *XrayService) RestartXray(isForce bool) error {
 		configUnchanged := p.GetConfig().Equals(xrayConfig)
 		if !isForce && configUnchanged && !isNeedXrayRestart.Load() {
 			logger.Debug("It does not need to restart Xray")
-			s.ApplySpeedLimits(xrayConfig)
+			s.ApplySpeedLimits()
 			return nil
 		}
 		if !isForce && !configUnchanged && s.tryHotApply(xrayConfig) {
 			logger.Info("Xray config changes applied through the core API, no restart needed")
-			s.ApplySpeedLimits(xrayConfig)
+			s.ApplySpeedLimits()
 			return nil
 		}
 		_ = p.Stop()
@@ -1015,7 +1015,7 @@ func (s *XrayService) RestartXray(isForce bool) error {
 	if err != nil {
 		return err
 	}
-	s.ApplySpeedLimits(xrayConfig)
+	s.ApplySpeedLimits()
 
 	return nil
 }

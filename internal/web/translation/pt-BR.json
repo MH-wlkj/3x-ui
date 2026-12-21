@@ -956,7 +956,7 @@
       },
       "upSpeed": "Limite de upload (Mbps)",
       "downSpeed": "Limite de download (Mbps)",
-      "speedLimitDesc": "0 significa sem limite. O painel molda o tráfego no kernel por porta de entrada: vários clientes na mesma porta herdam o limite mais restrito. Requer root e iproute2 (tc)."
+      "speedLimitDesc": "0 significa sem limite. O painel molda o tráfego no kernel pelo endereço de origem observado do cliente: todos os inbounds de um cliente compartilham o limite e clientes com o mesmo endereço herdam o limite mais restrito. Requer root, iproute2 (tc) e as estatísticas online do núcleo (statsUserOnline)."
     },
     "groups": {
       "title": "Grupos",
@@ -1449,7 +1449,7 @@
       "secretClear": "Limpar",
       "secretClearUndo": "Desfazer limpeza",
       "speedLimitEnabled": "Ativar limites de velocidade",
-      "speedLimitEnabledDesc": "Modela a largura de banda por porta de entrada no kernel. Requer root e iproute2 (tc); apenas Linux.",
+      "speedLimitEnabledDesc": "Modela a largura de banda por endereço de cliente no kernel. Requer root e iproute2 (tc); apenas Linux.",
       "speedLimitInterface": "Interface de shaping",
       "speedLimitInterfaceDesc": "Interface de rede que carrega o tráfego de entrada, por exemplo eth0 ou ens3. As regras se aplicam apenas a esta interface."
     },

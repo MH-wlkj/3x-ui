@@ -956,7 +956,7 @@
       },
       "upSpeed": "Giới hạn tải lên (Mbps)",
       "downSpeed": "Giới hạn tải xuống (Mbps)",
-      "speedLimitDesc": "0 là không giới hạn. Bảng điều khiển định hình lưu lượng ở tầng kernel theo cổng inbound: nhiều client dùng chung một cổng sẽ nhận mức giới hạn chặt nhất. Cần quyền root và iproute2 (tc)."
+      "speedLimitDesc": "0 là không giới hạn. Bảng điều khiển định hình lưu lượng ở tầng kernel theo địa chỉ nguồn quan sát được của client: mọi inbound của một client dùng chung hạn mức, và các client trùng địa chỉ nhận mức giới hạn chặt nhất. Cần quyền root, iproute2 (tc) và thống kê trực tuyến của lõi (statsUserOnline)."
     },
     "groups": {
       "title": "Nhóm",
@@ -1449,7 +1449,7 @@
       "secretClear": "Xóa",
       "secretClearUndo": "Hoàn tác xóa",
       "speedLimitEnabled": "Bật giới hạn tốc độ client",
-      "speedLimitEnabledDesc": "Định hình băng thông theo cổng inbound ở tầng kernel. Cần quyền root và iproute2 (tc); chỉ trên Linux.",
+      "speedLimitEnabledDesc": "Định hình băng thông theo địa chỉ client ở tầng kernel. Cần quyền root và iproute2 (tc); chỉ trên Linux.",
       "speedLimitInterface": "Giao diện định hình",
       "speedLimitInterfaceDesc": "Card mạng truyền lưu lượng inbound, ví dụ eth0 hoặc ens3. Quy tắc chỉ áp dụng cho giao diện này."
     },

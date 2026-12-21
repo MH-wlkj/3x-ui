@@ -4,7 +4,7 @@ package netlimit
 
 import "errors"
 
-func applyPlatform(string, []PortLimit) error {
+func applyPlatform(string, []ClientLimit) error {
 	return nil
 }
 
